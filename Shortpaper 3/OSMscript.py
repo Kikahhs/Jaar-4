@@ -64,11 +64,12 @@ class OSMVis:
                 for j in tour:
                     if j != 0:
                         stad = stedenlijst[j]
-                        full_truck_load = int(ftld.get(stad))
-                        remainder = int(rd.get(stad))
                         lat, lon = winkels.get(stad)
-                
-                        folium.Marker(
+                        
+                        if ftld != 0:
+                            full_truck_load = int(ftld.get(stad))
+                            remainder = int(rd.get(stad))
+                            folium.Marker(
                             location=(lat, lon),
                             icon=folium.DivIcon(
                                 icon_size=(150, 20),
@@ -81,7 +82,20 @@ class OSMVis:
                                 """
                             ),
                         ).add_to(kaart)
-                    
+                        
+                        else:
+                            folium.Marker(
+                            location=(lat, lon),
+                            icon=folium.DivIcon(
+                                icon_size=(150, 20),
+                                icon_anchor=(-5, 25)
+                            ),
+                        ).add_to(kaart)
+                
+                        
+                        
+                            
+                        
                 
             
                     

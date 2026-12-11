@@ -211,10 +211,13 @@ def run_SA(demands, travel_time, n_k, Q, T=1e6,
             validate_solution(best_solution, demands, Q, travel_time, T)
             print(f"Total Iterations: {stats[1]+stats[2]+stats[3]}")
             print(f"SA Runtime: {stats[5]:.2f}s")
-
-    return solve_vrp_combined()
-
+            return best_solution
+            
+    best_solution = solve_vrp_combined()
     
+    return best_solution
+
+
     
     
     # if __name__ == "__main__":

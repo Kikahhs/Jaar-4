@@ -4,14 +4,19 @@ Created on Tue Oct  6 13:41:22 2026
 
 @author: ryans
 """
-
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 plt.style.use('seaborn-v0_8')
 plt.style.use('bmh')
 
+path = os.getcwd()
+# print(path)
+
+user = path.split('/')[3]
+
 # loading data
-path = "/data/home/s22073884/notebooks/Jaar-4/Data/"
+path = f"/data/home/{user}/notebooks/Jaar-4/Data/"
 InUse_Bikes = pd.read_excel(path+'Metric Store - InUse Bikes.xlsx')
 Subscriptions = pd.read_excel(path+'Metric Store - Subscriptions.xlsx')
 
